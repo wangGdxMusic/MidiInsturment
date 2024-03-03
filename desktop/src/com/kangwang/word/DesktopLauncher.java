@@ -12,7 +12,7 @@ public class DesktopLauncher {
     public static void main(String[] arg) {
 //        texturePack();
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
-        config.title = "wrod squares";
+        config.title = "midi insturment";
         config.width =1040; //485
         config.height =440;
         config.x = 10;
