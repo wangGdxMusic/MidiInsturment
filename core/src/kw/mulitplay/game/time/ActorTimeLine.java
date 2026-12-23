@@ -33,8 +33,9 @@ public class ActorTimeLine {
 
     public void act(float timeline){
         if (status == 0) {
-            if (startTime <= timeline && endTime >= timeline) {
-                view.getHashMap().get((note.getKey())+"").touchDownKey();
+            if (endTime < timeline) { status = 2; return; }
+            if (startTime <= timeline) {
+                view.getHashMap().get((note.getKey()+1)+"").touchDownKey();
                 MidiInstruments.noteOn(note.getKey());
                 status = 1;
 //                image.setColor(Color.BLACK);
@@ -42,7 +43,7 @@ public class ActorTimeLine {
         }else {
 //            note.getLength())*60.0f / resolution / 120.0f*2
             if (endTime <= timeline) {
-                view.getHashMap().get((note.getKey())+"").finishTouchi();
+                view.getHashMap().get((note.getKey()+1)+"").finishTouchi();
                 MidiInstruments.noteOff(note.getKey());
                 status = 2;
 //                image.setColor(Color.WHITE);
@@ -66,6 +67,8 @@ public class ActorTimeLine {
     public Note getNote() {
         return note;
     }
+
+    public float getEndTime() { return endTime; }
 
     public float getStartTime() {
         return startTime;

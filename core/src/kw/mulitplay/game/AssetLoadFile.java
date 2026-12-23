@@ -23,8 +23,6 @@ public class AssetLoadFile {
     }
 
     public static BitmapFont getBR40(){
-        Asset.getAsset().assetManager.load("Bahnschrift-Regular_40_1.fnt",BitmapFont.class);
-        Asset.getAsset().assetManager.finishLoading();
-        return Asset.getAsset().assetManager.get("Bahnschrift-Regular_40_1.fnt",BitmapFont.class);
+        return Asset.assetManager.get("Bahnschrift-Regular_40_1.fnt",BitmapFont.class);
     }
 }

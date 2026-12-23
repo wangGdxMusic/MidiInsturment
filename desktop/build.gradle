@@ -2,7 +2,7 @@ apply plugin: "java"
 sourceSets.main.java.srcDirs = [ "src/" ]
 
 project.ext.mainClassName = "com.kangwang.word.DesktopLauncher"
-project.ext.assetsDir = new File("../android/assets");
+project.ext.assetsDir = new File("../Assets");
 
 
 task run(dependsOn: classes, type: JavaExec) {
@@ -10,7 +10,7 @@ task run(dependsOn: classes, type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     standardInput = System.in
     workingDir = project.assetsDir
-    ignoreExitValue = true
+    ignoreExitValue = false
 }
 
 dependencies {
@@ -25,3 +25,5 @@ dependencies {
     compile name:'gdx-tools'
 
 }
+
+compileJava.options.encoding = 'UTF-8'

@@ -12,7 +12,7 @@ import com.kw.gdx.asset.Asset;
 import java.util.HashMap;
 
 import kw.mulitplay.game.AssetLoadFile;
-import kw.mulitplay.game.ColorUtils;
+
 import kw.mulitplay.game.callback.CallBack;
 import kw.mulitplay.game.constant.Constant;
 
@@ -20,15 +20,16 @@ public class PianoView extends Group {
     private HashMap<String,PianoKey> hashMap;
     private Label touchDownKeyLeft;
     private Label touchDownKeyRight;
-    private ColorUtils utils;
+    private static final Color LOW = Color.valueOf("F3CE8C");
+    private static final Color HIGH = Color.valueOf("67DAC3");
 
     public PianoView(){
         hashMap = new HashMap<>();
-        utils = new ColorUtils();
+
     }
 
     public void showPianoKey(){
-        utils.color();
+
         initLabel();
         initKeys();
         waveLine();
@@ -58,7 +59,7 @@ public class PianoView extends Group {
             }
 
             PianoKey image1 = getPianoKey(keyIndex,2);
-            image1.setMovePanelColor(ColorUtils.array.get(keyIndex));
+
             hashMap.put(keyIndex+"",image1);
             keyIndex++;
             image1.setY(120);
@@ -79,22 +80,19 @@ public class PianoView extends Group {
         }
         pianoKey.setLabel();
         pianoKey.setPathSound(path);
-        pianoKey.setMovePanelColor(ColorUtils.array.get(keyIndex));
+        pianoKey.setMovePanelColor(keyIndex < 40 ? LOW : HIGH);
         pianoKey.addCallBack(new CallBack() {
             @Override
             public void callBack(Object o) {
                 setTouchLabel((String)o);
-                touchDownKeyLeft.setText((String)o);
-                touchDownKeyLeft.setPosition(Constant.width/4,Constant.height-50, Align.center);
-
-                touchDownKeyRight.setText((String)o);
-                touchDownKeyRight.setPosition(Constant.width*3/4,Constant.height-50, Align.center);
+                Label current = keyIndex < 40 ? touchDownKeyLeft : touchDownKeyRight;
+                current.setText((String)o);
+                current.setPosition(keyIndex < 40 ? 403 : 1208, Constant.height-210, Align.center);
             }
         }, new CallBack() {
             @Override
             public void callBack(Object o) {
-                touchDownKeyLeft.setText("");
-                touchDownKeyRight.setText("");
+                (keyIndex < 40 ? touchDownKeyLeft : touchDownKeyRight).setText("");
             }
         },new CallBack(){
             @Override
@@ -114,16 +112,18 @@ public class PianoView extends Group {
             }
         });
         addActor(touchDownKeyLeft);
+        touchDownKeyLeft.setColor(LOW);
         touchDownKeyLeft.setAlignment(Align.center);
-        touchDownKeyLeft.setFontScale(5);
+        touchDownKeyLeft.setFontScale(1.25f);
         touchDownKeyRight = new Label("",new Label.LabelStyle(){
             {
                 font = AssetLoadFile.getBR40();
             }
         });
         addActor(touchDownKeyRight);
+        touchDownKeyRight.setColor(HIGH);
         touchDownKeyRight.setAlignment(Align.center);
-        touchDownKeyRight.setFontScale(5);
+        touchDownKeyRight.setFontScale(1.25f);
 
     }
 

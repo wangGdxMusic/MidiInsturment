@@ -12,11 +12,9 @@ public class DesktopLauncher {
     public static void main(String[] arg) {
 //        texturePack();
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
-        config.title = "midi insturment";
-        config.width =1040; //485
-        config.height =440;
-        config.x = 10;
-        config.y = 10;
+        config.title = "听谱 MIDI";
+        config.width = 1120;
+        config.height = 720;
         new LwjglApplication(new MulitPlayGame(),config);
     }
 

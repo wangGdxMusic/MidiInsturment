@@ -41,14 +41,15 @@ public class MidiInstruments {
     private static MidiChannel channel = null;
 
     public static Instrument[] getInstruments() throws MidiUnavailableException {
-        synthesizer = MidiSystem.getSynthesizer();
+        if (synthesizer == null) synthesizer = MidiSystem.getSynthesizer();
         if (!synthesizer.isOpen()) {
             synthesizer.open();
         }
         Instrument[] orchestra = synthesizer.getAvailableInstruments();
         MidiChannel[] mChannels = synthesizer.getChannels();
         channel = mChannels[0];
-        Constant.instrument = orchestra[0];
+        if (orchestra.length == 0) throw new MidiUnavailableException("No MIDI instruments");
+        if (Constant.instrument == null) selectInstrument(orchestra[0]);
         return orchestra;
     }
 
@@ -56,15 +57,21 @@ public class MidiInstruments {
         return getInstruments()[DEFAULT_INSTRUMENT];
     }
 
-    private static Instrument old = null;
     public static void selectInstrument(Instrument select) {
-
-        if (old != null){
-            synthesizer.unloadInstrument(old);
-        }
-        old = select;
         synthesizer.loadInstrument(select);
-        channel.programChange(select.getPatch().getProgram());
+        channel.programChange(select.getPatch().getBank(), select.getPatch().getProgram());
+        Constant.instrument = select;
+    }
+
+    public static void silence() {
+        if (channel != null) channel.allSoundOff();
+    }
+
+    public static void close() {
+        if (synthesizer != null) synthesizer.close();
+        synthesizer = null;
+        channel = null;
+        Constant.instrument = null;
     }
 
     public static void noteOn(int key) {

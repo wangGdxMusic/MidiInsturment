@@ -67,7 +67,7 @@ public abstract class BaseScreen implements Screen {
 
     }
 
-    protected void enterScreen(BaseScreen screen){
+    protected void enterScreen(Screen screen){
         Constant.game.setScreen(screen);
     }
 

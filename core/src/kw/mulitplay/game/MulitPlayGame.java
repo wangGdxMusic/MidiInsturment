@@ -34,12 +34,13 @@ public class MulitPlayGame extends Game {
 
     @Override
     public void resize(int width, int height) {
-        super.resize(width, height);
+        if (width <= 0 || height <= 0) return;
         resizeViewport(width,height);
+        super.resize(width, height);
     }
 
     private void resizeViewport(int width,int height) {
-        viewport.update(width,height);
+        viewport.update(width,height,true);
         viewport.apply();
         Constant.height = viewport.getWorldHeight();
         Constant.width = viewport.getWorldWidth();
@@ -57,5 +58,6 @@ public class MulitPlayGame extends Game {
     @Override
     public void dispose() {
         super.dispose();
+        kw.mulitplay.game.midi.handler.MidiInstruments.close();
     }
 }

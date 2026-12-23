@@ -19,7 +19,7 @@ import com.kw.gdx.asset.Asset;
 import java.util.ArrayList;
 
 import kw.mulitplay.game.AssetLoadFile;
-import kw.mulitplay.game.SoundKeyMap;
+import kw.mulitplay.game.midi.handler.Note;
 import kw.mulitplay.game.callback.CallBack;
 import kw.mulitplay.game.constant.Constant;
 import kw.mulitplay.game.midi.handler.MidiInstruments;
@@ -59,6 +59,7 @@ public class PianoKey extends Group {
         }
         addActor(imageUp);
         addActor(imageDown);
+        imageUp.setVisible(false);
         initData(keyIndex);
     }
 
@@ -102,6 +103,7 @@ public class PianoKey extends Group {
     }
 
     public void finishTouchi() {
+        isTouched = false;
         imageUp.setVisible(false);
         imageDown.setVisible(true);
         if (pros!=null) {
@@ -179,10 +181,12 @@ public class PianoKey extends Group {
     public void act(float delta) {
         super.act(delta);
         if (disableArray.size>0) {
-            for (Image image1 : disableArray) {
+            for (int i=disableArray.size-1; i>=0; i--) {
+                Image image1=disableArray.get(i);
                 if (image1.getY()>2600) {
                     image1.clearActions();
                     image1.remove();
+                    disableArray.removeIndex(i);
                 }
             }
         }
@@ -193,10 +197,11 @@ public class PianoKey extends Group {
     }
 
     public void setLabel() {
-        String keyNameTemp = SoundKeyMap.indexToAG.get(keyIndex+"");
-        keyInfo.setText(keyNameTemp);
-        this.touchButtonName = keyNameTemp;
-        keyInfo.setPosition(15,50,Align.center);
+        int midi = keyIndex + 20;
+        touchButtonName = Note.NOTE_NAMES[midi % 12] + (midi / 12 - 1);
+        keyInfo.setText(midi % 12 == 0 ? touchButtonName : "");
+        keyInfo.setColor(0.08f,0.26f,0.26f,1);
+        keyInfo.setPosition(15,30,Align.center);
     }
 
     private String touchButtonName;
